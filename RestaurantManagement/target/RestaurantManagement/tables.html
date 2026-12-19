@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Table Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                🍽️
+                <span>
+                    Restaurant<br>
+                    Manager
+                </span>
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    🏠
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="menu.html" class="menu-item">
+                    🍔
+                    <span>Menu</span>
+                </a>
+
+                <a href="tables.html" class="menu-item active">
+                    🪑
+                    <span>Tables</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    📋
+                    <span>Orders</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    👨‍🍳
+                    <span>Staff</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    📊
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+
+            <button
+                class="sidebar-logout"
+                onclick="logout()"
+            >
+                🚪 Logout
+            </button>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+
+            <!-- Top Bar -->
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Table Management</h1>
+
+                    <p>
+                        Manage restaurant table availability.
+                    </p>
+
+                </div>
+
+
+                <div class="user-info">
+
+                    <div class="user-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <strong id="currentUser">
+                            User
+                        </strong>
+
+                        <small id="currentRole">
+                            Role
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Table Summary -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🟢
+                    </div>
+
+                    <div>
+                        <h3 id="availableCount">0</h3>
+                        <p>Available Tables</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🔴
+                    </div>
+
+                    <div>
+                        <h3 id="occupiedCount">0</h3>
+                        <p>Occupied Tables</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🟡
+                    </div>
+
+                    <div>
+                        <h3 id="reservedCount">0</h3>
+                        <p>Reserved Tables</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Tables -->
+            <section class="dashboard-section">
+
+                <div class="section-title">
+
+                    <h2>Restaurant Tables</h2>
+
+                    <p>
+                        Click a table to change its status.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="tablesGrid"
+                    class="tables-grid"
+                >
+
+                    <!-- Tables will be created by JavaScript -->
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

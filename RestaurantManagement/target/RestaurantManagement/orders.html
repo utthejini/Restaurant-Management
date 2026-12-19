@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                🍽️
+                <span>
+                    Restaurant<br>
+                    Manager
+                </span>
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    🏠
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="menu.html" class="menu-item">
+                    🍔
+                    <span>Menu</span>
+                </a>
+
+                <a href="tables.html" class="menu-item">
+                    🪑
+                    <span>Tables</span>
+                </a>
+
+                <a href="orders.html" class="menu-item active">
+                    📋
+                    <span>Orders</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    👨‍🍳
+                    <span>Staff</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    📊
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+
+            <button
+                class="sidebar-logout"
+                onclick="logout()"
+            >
+                🚪 Logout
+            </button>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+
+            <!-- Top Bar -->
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Order Management</h1>
+
+                    <p>
+                        Create and manage restaurant orders.
+                    </p>
+
+                </div>
+
+
+                <div class="user-info">
+
+                    <div class="user-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <strong id="currentUser">
+                            User
+                        </strong>
+
+                        <small id="currentRole">
+                            Role
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Order Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <h3 id="totalOrders">
+                            0
+                        </h3>
+
+                        <p>Total Orders</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+
+                        <h3 id="pendingOrders">
+                            0
+                        </h3>
+
+                        <p>Pending Orders</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        👨‍🍳
+                    </div>
+
+                    <div>
+
+                        <h3 id="preparingOrders">
+                            0
+                        </h3>
+
+                        <p>Preparing Orders</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ✅
+                    </div>
+
+                    <div>
+
+                        <h3 id="completedOrders">
+                            0
+                        </h3>
+
+                        <p>Completed Orders</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Create Order -->
+            <section class="dashboard-section">
+
+                <div class="section-title">
+
+                    <h2>Create New Order</h2>
+
+                    <p>
+                        Enter the customer order details.
+                    </p>
+
+                </div>
+
+
+                <form id="orderForm" class="order-form">
+
+
+                    <!-- Customer -->
+                    <div class="input-group">
+
+                        <label for="customerName">
+                            Customer Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            placeholder="Enter customer name"
+                        >
+
+                        <small id="customerNameError"></small>
+
+                    </div>
+
+
+                    <!-- Table -->
+                    <div class="input-group">
+
+                        <label for="orderTable">
+                            Table
+                        </label>
+
+                        <select id="orderTable">
+
+                            <option value="">
+                                Select Table
+                            </option>
+
+                        </select>
+
+                        <small id="orderTableError"></small>
+
+                    </div>
+
+
+                    <!-- Menu Item -->
+                    <div class="input-group">
+
+                        <label for="orderItem">
+                            Menu Item
+                        </label>
+
+                        <select id="orderItem">
+
+                            <option value="">
+                                Select Menu Item
+                            </option>
+
+                        </select>
+
+                        <small id="orderItemError"></small>
+
+                    </div>
+
+
+                    <!-- Quantity -->
+                    <div class="input-group">
+
+                        <label for="orderQuantity">
+                            Quantity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="orderQuantity"
+                            min="1"
+                            value="1"
+                        >
+
+                        <small id="orderQuantityError"></small>
+
+                    </div>
+
+
+                    <!-- Total -->
+                    <div class="order-total">
+
+                        <span>
+                            Total Amount:
+                        </span>
+
+                        <strong id="orderTotal">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn"
+                    >
+                        + Create Order
+                    </button>
+
+
+                </form>
+
+            </section>
+
+
+            <!-- Orders List -->
+            <section class="dashboard-section">
+
+                <div class="section-title">
+
+                    <h2>Restaurant Orders</h2>
+
+                    <p>
+                        View and manage current orders.
+                    </p>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Order ID</th>
+
+                                <th>Customer</th>
+
+                                <th>Table</th>
+
+                                <th>Item</th>
+
+                                <th>Qty</th>
+
+                                <th>Total</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="ordersTableBody">
+
+                            <!-- Orders added by JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

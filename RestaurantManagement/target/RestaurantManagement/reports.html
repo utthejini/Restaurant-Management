@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            🍽️ Restaurant
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+            <a href="menu.html" class="menu-item">
+                🍴
+                <span>Menu</span>
+            </a>
+
+            <a href="tables.html" class="menu-item">
+                🪑
+                <span>Tables</span>
+            </a>
+
+            <a href="orders.html" class="menu-item">
+                📋
+                <span>Orders</span>
+            </a>
+
+            <a href="staff.html" class="menu-item">
+                👥
+                <span>Staff</span>
+            </a>
+
+            <a href="reports.html" class="menu-item active">
+                📊
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <button class="sidebar-logout" onclick="logout()">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>Reports</h2>
+                <p>Restaurant performance overview</p>
+            </div>
+
+            <div class="user-info">
+                <strong id="currentUser">User</strong>
+                <span id="currentRole">Role</span>
+            </div>
+
+        </header>
+
+
+        <!-- Report Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+
+                <div>
+                    <h3>Total Orders</h3>
+                    <strong id="reportOrders">0</strong>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+
+                <div>
+                    <h3>Total Revenue</h3>
+                    <strong id="reportRevenue">₹0</strong>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">🍴</div>
+
+                <div>
+                    <h3>Menu Items</h3>
+                    <strong id="reportMenu">0</strong>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+
+                <div>
+                    <h3>Staff Members</h3>
+                    <strong id="reportStaff">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Order Status Report -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Order Status Report</h2>
+                    <p>Current order distribution</p>
+                </div>
+            </div>
+
+            <div class="report-status-grid">
+
+                <div class="report-box pending-box">
+                    <span>⏳</span>
+                    <h3>Pending</h3>
+                    <strong id="reportPending">0</strong>
+                </div>
+
+                <div class="report-box preparing-box">
+                    <span>👨‍🍳</span>
+                    <h3>Preparing</h3>
+                    <strong id="reportPreparing">0</strong>
+                </div>
+
+                <div class="report-box completed-box">
+                    <span>✅</span>
+                    <h3>Completed</h3>
+                    <strong id="reportCompleted">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Orders -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Recent Orders</h2>
+                    <p>Latest restaurant orders</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportOrdersTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

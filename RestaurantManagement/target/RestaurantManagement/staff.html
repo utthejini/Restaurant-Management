@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            🍽️ Restaurant
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+            <a href="menu.html" class="menu-item">
+                🍴
+                <span>Menu</span>
+            </a>
+
+            <a href="tables.html" class="menu-item">
+                🪑
+                <span>Tables</span>
+            </a>
+
+            <a href="orders.html" class="menu-item">
+                📋
+                <span>Orders</span>
+            </a>
+
+            <a href="staff.html" class="menu-item active">
+                👥
+                <span>Staff</span>
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                📊
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <button class="sidebar-logout" onclick="logout()">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <div>
+                <h2>Staff Management</h2>
+                <p>Manage restaurant staff members</p>
+            </div>
+
+            <div class="user-info">
+                <strong id="currentUser">User</strong>
+                <span id="currentRole">Role</span>
+            </div>
+
+        </header>
+
+
+        <!-- Add Staff -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Add Staff Member</h2>
+                    <p>Add a new restaurant employee</p>
+                </div>
+            </div>
+
+            <form id="staffForm" class="staff-form">
+
+                <div>
+                    <label>Staff Name</label>
+                    <input
+                        type="text"
+                        id="staffName"
+                        placeholder="Enter staff name"
+                    >
+                </div>
+
+                <div>
+                    <label>Role</label>
+                    <select id="staffRole">
+                        <option value="">Select Role</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Chef">Chef</option>
+                        <option value="Waiter">Waiter</option>
+                        <option value="Cashier">Cashier</option>
+                        <option value="Cleaner">Cleaner</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Phone</label>
+                    <input
+                        type="tel"
+                        id="staffPhone"
+                        placeholder="Enter phone number"
+                    >
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="staffEmail"
+                        placeholder="Enter email address"
+                    >
+                </div>
+
+                <div class="staff-form-button">
+                    <button type="submit" class="primary-btn">
+                        ➕ Add Staff
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Staff List -->
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Staff Members</h2>
+                    <p>Currently registered restaurant staff</p>
+                </div>
+            </div>
+
+            <div id="staffGrid" class="staff-grid"></div>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

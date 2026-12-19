@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                🍽️
+                <span>Restaurant<br>Manager</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="#" class="menu-item active">
+                    🏠
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="menu.html" class="menu-item">
+                    🍔
+                    <span>Menu</span>
+                </a>
+
+                <a href="tables.html" class="menu-item">
+                    🪑
+                    <span>Tables</span>
+                </a>
+
+                <a href="orders.html" class="menu-item">
+                    📋
+                    <span>Orders</span>
+                </a>
+
+                <a href="staff.html" class="menu-item">
+                    👨‍🍳
+                    <span>Staff</span>
+                </a>
+
+                <a href="reports.html" class="menu-item">
+                    📊
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+            <button class="sidebar-logout" onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Restaurant Management System</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-icon">👤</div>
+
+                    <div>
+                        <strong id="currentUser">User</strong>
+                        <small id="currentRole">Role</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome -->
+            <section class="dashboard-welcome">
+
+                <h2>Welcome back! 👋</h2>
+
+                <p>
+                    Manage your restaurant operations from one place.
+                </p>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">🍔</div>
+
+                    <div>
+                        <h3>25</h3>
+                        <p>Menu Items</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">📋</div>
+
+                    <div>
+                        <h3>18</h3>
+                        <p>Today's Orders</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">🪑</div>
+
+                    <div>
+                        <h3>12</h3>
+                        <p>Available Tables</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">👨‍🍳</div>
+
+                    <div>
+                        <h3>8</h3>
+                        <p>Staff Members</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+            <section class="dashboard-section">
+
+                <div class="section-title">
+
+                    <h2>Quick Actions</h2>
+
+                    <p>
+                        Quickly access important restaurant operations.
+                    </p>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <button class="action-card" 
+                       onclick="window.location.href='menu.html'">
+                       <span>🍔</span>
+                         <strong>Manage Menu</strong>
+                         <small>Add or update food items</small>
+                    </button>
+
+
+                    <button class="action-card"
+                       onclick="window.location.href='orders.html'">
+                       <span>📋</span>
+                         <strong>Manage Orders</strong>
+                        <small>View restaurant orders</small>
+                    </button>
+
+
+                    <button class="action-card" onclick="window.location.href='tables.html'">
+                        <span>🪑</span>
+                        <strong>Manage Tables</strong>
+                        <small>Check table availability</small>
+                    </button>
+
+
+                    <button class="action-card" onclick="window.location.href='staff.html'">
+                       <span>👥</span>
+                       <strong>Manage Staff</strong>
+                       <small>Manage restaurant employees</small>
+                    </button>
+
+                    <button class="action-card" onclick="window.location.href='reports.html'">
+                        <span>📊</span>
+                        <strong>View Reports</strong>
+                        <small>Restaurant performance</small>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Orders -->
+            <section class="dashboard-section">
+
+                <div class="section-title">
+
+                    <h2>Recent Orders</h2>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+                                <td>#1001</td>
+                                <td>Rahul</td>
+                                <td>2 Items</td>
+                                <td>₹450</td>
+                                <td>
+                                    <span class="status completed">
+                                        Completed
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#1002</td>
+                                <td>Priya</td>
+                                <td>3 Items</td>
+                                <td>₹720</td>
+                                <td>
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>#1003</td>
+                                <td>Aman</td>
+                                <td>1 Item</td>
+                                <td>₹250</td>
+                                <td>
+                                    <span class="status preparing">
+                                        Preparing
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

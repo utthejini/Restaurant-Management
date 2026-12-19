@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menu Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                🍽️
+                <span>
+                    Restaurant<br>
+                    Manager
+                </span>
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    🏠
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="menu.html" class="menu-item active">
+                    🍔
+                    <span>Menu</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    🪑
+                    <span>Tables</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    📋
+                    <span>Orders</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    👨‍🍳
+                    <span>Staff</span>
+                </a>
+
+                <a href="#" class="menu-item">
+                    📊
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+
+            <button class="sidebar-logout" onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+
+            <!-- Top Bar -->
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Menu Management</h1>
+
+                    <p>
+                        Add and manage restaurant menu items.
+                    </p>
+
+                </div>
+
+
+                <div class="user-info">
+
+                    <div class="user-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <strong id="currentUser">
+                            User
+                        </strong>
+
+                        <small id="currentRole">
+                            Role
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Add Menu Item -->
+            <section class="dashboard-section">
+
+                <div class="section-title">
+
+                    <h2>Add Menu Item</h2>
+
+                    <p>
+                        Enter the details of a new food item.
+                    </p>
+
+                </div>
+
+
+                <form id="menuForm" class="menu-form">
+
+
+                    <div class="input-group">
+
+                        <label for="itemName">
+                            Item Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="itemName"
+                            placeholder="Enter item name"
+                        >
+
+                        <small id="itemNameError"></small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="itemCategory">
+                            Category
+                        </label>
+
+                        <select id="itemCategory">
+
+                            <option value="">
+                                Select Category
+                            </option>
+
+                            <option value="Starters">
+                                Starters
+                            </option>
+
+                            <option value="Main Course">
+                                Main Course
+                            </option>
+
+                            <option value="Fast Food">
+                                Fast Food
+                            </option>
+
+                            <option value="Desserts">
+                                Desserts
+                            </option>
+
+                            <option value="Beverages">
+                                Beverages
+                            </option>
+
+                        </select>
+
+                        <small id="itemCategoryError"></small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="itemPrice">
+                            Price (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="itemPrice"
+                            placeholder="Enter price"
+                        >
+
+                        <small id="itemPriceError"></small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="itemDescription">
+                            Description
+                        </label>
+
+                        <input
+                            type="text"
+                            id="itemDescription"
+                            placeholder="Enter description"
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn"
+                    >
+                        + Add Item
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Menu Items -->
+            <section class="dashboard-section">
+
+                <div class="section-title">
+
+                    <h2>Menu Items</h2>
+
+                    <p>
+                        Current items available in your restaurant.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="menuItems"
+                    class="menu-items-grid"
+                >
+
+                    <!-- JavaScript will add items here -->
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

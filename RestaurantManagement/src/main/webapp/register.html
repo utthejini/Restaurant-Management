@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Restaurant Management System - Register
+    </title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="brand-section">
+
+        <div class="logo">
+            🍽️
+        </div>
+
+        <h1>
+            Restaurant Management
+        </h1>
+
+        <p>
+            Create your restaurant management account.
+        </p>
+
+    </div>
+
+
+    <!-- REGISTRATION CARD -->
+
+    <div class="form-card">
+
+        <h2>
+            Create Account
+        </h2>
+
+        <p class="subtitle">
+            Register a new user
+        </p>
+
+
+        <form id="registerForm">
+
+            <!-- USERNAME -->
+
+            <div class="input-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username"
+                >
+
+                <small id="usernameError">
+                </small>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="input-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                >
+
+                <small id="passwordError">
+                </small>
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="input-group">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm password"
+                >
+
+                <small id="confirmPasswordError">
+                </small>
+
+            </div>
+
+
+            <!-- ROLE -->
+
+            <div class="input-group">
+
+                <label for="role">
+                    Role
+                </label>
+
+                <select id="role">
+
+                    <option value="">
+                        Select Role
+                    </option>
+
+                    <option value="ADMIN">
+                        Admin
+                    </option>
+
+                    <option value="STAFF">
+                        Staff
+                    </option>
+
+                    <option value="CUSTOMER">
+                        Customer
+                    </option>
+
+                </select>
+
+                <small id="roleError">
+                </small>
+
+            </div>
+
+
+            <!-- REGISTER BUTTON -->
+
+            <button
+                type="submit"
+                class="btn">
+
+                Register
+
+            </button>
+
+
+            <p id="registerMessage">
+            </p>
+
+        </form>
+
+
+        <div class="switch-page">
+
+            Already have an account?
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>
